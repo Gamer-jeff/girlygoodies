@@ -2,8 +2,8 @@
 
 @layer base {
   body {
-    background-color: #FAF9F6; /* Soft, elegant off-white/alabaster */
-    color: #1C1B1A;            /* Soft charcoal text */
+    background-color: #FFFFFF; /* Main pages use pure, clean luxury white */
+    color: #1A1A1A;            /* Text is elegant charcoal (not total black) */
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
