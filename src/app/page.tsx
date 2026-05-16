@@ -1,142 +1,160 @@
-"use client"; // This tells Next.js we need dynamic interactivity (State and Effects)
+"use client";
 
 import React, { useState, useEffect } from 'react';
 
 export default function HomePage() {
-  // --- Logic for the Welcome Overlay ---
   const [showWelcome, setShowWelcome] = useState(true);
 
   useEffect(() => {
-    // Automatically hide the welcome screen after 3 seconds (3000ms)
+    // Welcome splash overlay screen automagic fade after 2.5 seconds
     const timer = setTimeout(() => {
       setShowWelcome(false);
-    }, 3000);
+    }, 2500);
 
-    return () => clearTimeout(timer); // Cleanup timer if the component unmounts
+    return () => clearTimeout(timer);
   }, []);
 
   return (
-    <div className="relative min-h-screen selection:bg-[#F3E5E8]">
+    <div className="relative min-h-screen bg-[#E5C1CB] text-black selection:bg-[#A37887]/30">
 
       {/* =========================================
-          THE FULL-SCREEN WELCOME OVERLAY
-          (Blush Pink, Flowers, & "You're Welcome")
+          1. THE MAUVE & PINK WELCOME SCREEN OVERLAY
           ========================================= */}
       {showWelcome && (
         <div 
-          className="fixed inset-0 bg-[#FFF0F3] z-[9999] flex flex-col items-center justify-center space-y-12 transition-opacity duration-1000 ease-out p-10 text-center"
-          style={{ opacity: showWelcome ? 1 : 0 }} // Smooth fade handling
+          className="fixed inset-0 bg-[#A37887] z-[9999] flex flex-col items-center justify-center space-y-8 transition-opacity duration-1000 ease-out p-6 text-center"
+          style={{ opacity: showWelcome ? 1 : 0 }}
         >
-          {/* Subtle flower motif placeholders - Elegant sans-serif typography */}
-          <div className="space-y-3 font-extralight uppercase tracking-[0.4em] text-[#C2A1A8]">
-            <p>❀ Soft Luxury Florals ❀</p>
-            <p>Camellia • Peony • Rose</p>
-          </div>
-
           <div className="space-y-4">
-            <h1 className="text-5xl md:text-6xl font-serif italic tracking-tight text-[#8A7968] leading-tight">
-              You're Welcome.
+            <h1 className="text-6xl md:text-8xl font-serif font-black tracking-widest text-black uppercase">
+              GIRLY <br/> GOODIES
             </h1>
-            <p className="text-xs uppercase tracking-[0.3em] text-[#9A8F87] max-w-xs font-medium">
-              to the world of <br/> Girly Goodies
+            <div className="w-24 h-[1px] bg-black mx-auto my-4"></div>
+            <p className="text-sm font-serif italic text-white tracking-widest">
+              You're Welcome.
             </p>
           </div>
-
-          <p className="text-sm font-light text-[#A69B92]">Opening the Atelier...</p>
         </div>
       )}
 
 
       {/* =========================================
-          THE MAIN LUXURY PAGE (White & Blush)
+          2. BOLD EDITORIAL MAUVE HEADER
           ========================================= */}
-      
-      {/* Top Banner (Optional, keeping structure clean) */}
-      <div className="w-full bg-[#1A1A1A] text-white text-[11px] tracking-[0.2em] uppercase py-2 text-center font-light">
-        Complimentary Shipping on Luxury Curation
+      <header className="w-full bg-[#A37887] border-b border-black">
+        <div className="max-w-7xl mx-auto px-6 py-6 flex flex-col space-y-4 md:space-y-0 md:flex-row items-center justify-between">
+          
+          {/* Left Navigation */}
+          <nav className="flex items-center space-x-6 text-xs uppercase tracking-[0.25em] font-bold text-black">
+            <a href="#bags" className="hover:opacity-60 transition-opacity">Bags</a>
+            <a href="#sandals" className="hover:opacity-60 transition-opacity">Sandals</a>
+            <a href="#" className="hover:opacity-60 transition-opacity">New In</a>
+          </nav>
+
+          {/* Center: Massive Bold Brand Identity Statement */}
+          <div className="text-center md:absolute md:left-1/2 md:-translate-x-1/2">
+            <a href="#" className="font-serif font-black text-4xl md:text-5xl tracking-tight text-black leading-none block">
+              GIRLY GOODIES
+            </a>
+          </div>
+
+          {/* Right Navigation Controls */}
+          <div className="flex items-center space-x-6 text-xs uppercase tracking-[0.25em] font-bold text-black">
+            <button className="hover:opacity-60 transition-opacity">Search</button>
+            <div className="flex items-center space-x-1 cursor-pointer group">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007ZM8.625 10.5a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm7.5 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+              </svg>
+              <span className="bg-black text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center transition-transform group-hover:scale-105">0</span>
+            </div>
+          </div>
+
+        </div>
+      </header>
+
+
+      {/* =========================================
+          3. CONTRAST BLACK ANNOUNCEMENT BANNER
+          ========================================= */}
+      <div className="w-full bg-black text-white text-xs tracking-[0.15em] py-3 text-center font-light px-4">
+        Welcome to a world of curated luxury. Explore our ateliers for everyday elegance.
       </div>
 
-      <main className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-16 pb-24 space-y-24 bg-white">
+
+      {/* =========================================
+          4. HERO SECTION & ACCENT GRID
+          ========================================= */}
+      <main className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16 pt-16 pb-32 space-y-24">
         
-        {/* Editorial Title Section */}
-        <div className="space-y-6 text-center max-w-2xl mx-auto">
-          <p className="text-xs uppercase tracking-[0.3em] text-[#C2A1A8] font-medium">
-            Curated Elegance
-          </p>
-          <h2 className="text-4xl md:text-5xl font-extralight tracking-tight text-[#1A1A1A] leading-[1.15]">
-            Discover Soft Sophistication for <span className="font-serif italic text-[#8A7968]">Every Ritual</span>
-          </h2>
+        {/* Visual Content Block */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center border-b border-black/10 pb-20 relative">
+          
+          {/* Decorative Fine Minimalist Lines to mimic UI drafting curves */}
+          <div className="absolute top-0 left-0 w-24 h-[1px] bg-white/40"></div>
+          <div className="absolute top-0 left-0 w-[1px] h-24 bg-white/40"></div>
+
+          {/* Left Text Box */}
+          <div className="lg:col-span-5 space-y-6">
+            <h2 className="text-5xl md:text-6xl font-bold tracking-tight text-black leading-[1.1]">
+              Elegance defined <br />
+              in every curve.
+            </h2>
+            <p className="font-serif italic text-2xl md:text-3xl text-black/80 font-light">
+              luxury crafted for you.
+            </p>
+            <div className="pt-4">
+              <a href="#collection" className="inline-block bg-black text-white text-xs uppercase tracking-[0.2em] font-bold px-10 py-4 hover:bg-black/80 transition-colors">
+                View Collection
+              </a>
+            </div>
+          </div>
+
+          {/* Right Product Spotlight Grid Showcase */}
+          <div id="collection" className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6 scroll-mt-32">
+            
+            {/* Spotlight Card 1: Luxury Bag */}
+            <div className="bg-white border-2 border-black p-4 space-y-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="w-full aspect-square bg-[#A37887]/20 flex flex-col items-center justify-center p-6 border border-black/5 relative">
+                <span className="absolute top-3 left-3 text-[9px] uppercase tracking-widest bg-black text-white px-2 py-0.5 font-bold">Atelier Core</span>
+                {/* Clean Handbag Minimal Line Asset Silhouette placeholder */}
+                <div className="w-24 h-24 border-2 border-black rounded-b-3xl rounded-t-lg relative flex items-center justify-center">
+                  <div className="absolute -top-6 w-12 h-8 border-2 border-black rounded-t-full"></div>
+                  <div className="w-2 h-2 bg-black rounded-full"></div>
+                </div>
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-sm font-bold uppercase tracking-wider">Luxury Mauve Crossbody</h4>
+                <p className="text-xs text-black/70 font-serif font-medium">$299</p>
+              </div>
+            </div>
+
+            {/* Spotlight Card 2: High-End Sandal */}
+            <div className="bg-white border-2 border-black p-4 space-y-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+              <div className="w-full aspect-square bg-white flex flex-col items-center justify-center p-6 border border-black/5 relative">
+                <span className="absolute top-3 left-3 text-[9px] uppercase tracking-widest bg-black text-white px-2 py-0.5 font-bold">New Arrival</span>
+                {/* Clean Sandal Minimal Line Asset Silhouette placeholder */}
+                <div className="w-28 h-12 border-b-4 border-r-2 border-black relative flex items-end justify-between px-2">
+                  <div className="w-4 h-6 border-t-2 border-l-2 border-black absolute left-2 bottom-0"></div>
+                  <div className="w-6 h-8 border-t-2 border-r-2 border-black absolute right-2 bottom-0"></div>
+                </div>
+                <span className="text-[11px] font-serif italic text-black/40 mt-4 block">Atelier Sandal Silhouette</span>
+              </div>
+              <div className="space-y-1">
+                <h4 className="text-sm font-bold uppercase tracking-wider">High-End Black Sandal</h4>
+                <p className="text-xs text-black/70 font-serif font-medium">$185</p>
+              </div>
+            </div>
+
+          </div>
+
         </div>
 
-        {/* =========================================
-            PRODUCT DISPLAY GRID: BAGS
-            ========================================= */}
-        <section className="space-y-12">
-          <div className="space-y-2">
-            <h3 className="text-2xl font-serif italic text-[#1A1A1A]">Iconic Handbags</h3>
-            <p className="text-sm font-light text-[#5C554F]">Explore our core leather goods, curated for modern elegance.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Bag Placeholder 1: Soft Blush */}
-            <div className="group border border-[#EBE3DC] bg-white p-6 space-y-4">
-              <div className="w-full aspect-[4/5] bg-[#FFF0F3] flex items-center justify-center border border-[#F3E5E8]">
-                <p className="text-sm font-light text-[#A69B92] font-serif italic">Soft Pink Handbag Photo</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm uppercase tracking-wider text-[#1A1A1A]">Le Jour Tote</p>
-                <p className="text-sm font-medium text-[#C2A1A8]">$350</p>
-              </div>
-            </div>
-
-            {/* Bag Placeholder 2: Clean White */}
-            <div className="group border border-[#EBE3DC] bg-white p-6 space-y-4 relative">
-                <span className="absolute top-8 left-8 bg-[#C2A1A8] text-white px-3 py-1 text-[10px] uppercase tracking-[0.2em] z-10">Featured</span>
-              <div className="w-full aspect-[4/5] bg-[#F2F2F2] flex items-center justify-center border border-[#EBE3DC]">
-                <p className="text-sm font-light text-[#A69B92] font-serif italic">Pure White Crossbody Photo</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm uppercase tracking-wider text-[#1A1A1A]">The Atelier Clutch</p>
-                <p className="text-sm font-medium text-[#C2A1A8]">$275</p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* =========================================
-            PRODUCT DISPLAY GRID: SANDALS
-            ========================================= */}
-        <section className="space-y-12">
-          <div className="space-y-2">
-            <h3 className="text-2xl font-serif italic text-[#1A1A1A]">Refined Sandals</h3>
-            <p className="text-sm font-light text-[#5C554F]">Fine accessories designed to elevate everyday rituals.</p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Sandal Placeholder 1: Taupe */}
-            <div className="group border border-[#EBE3DC] bg-white p-6 space-y-4">
-              <div className="w-full aspect-[4/5] bg-[#EBE3DC] flex items-center justify-center border border-[#E0D7D0]">
-                <p className="text-sm font-light text-[#9A8F87] font-serif italic">Soft Taupe Slide Photo</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm uppercase tracking-wider text-[#1A1A1A]">Soleil Sandal</p>
-                <p className="text-sm font-medium text-[#C2A1A8]">$195</p>
-              </div>
-            </div>
-            
-            {/* Sandal Placeholder 2: Soft Blush Accent */}
-            <div className="group border border-[#EBE3DC] bg-white p-6 space-y-4">
-              <div className="w-full aspect-[4/5] bg-[#FFF0F3] flex items-center justify-center border border-[#F3E5E8]">
-                <p className="text-sm font-light text-[#C2A1A8] font-serif italic">Blush Strap Sandal Photo</p>
-              </div>
-              <div className="space-y-1">
-                <p className="text-sm uppercase tracking-wider text-[#1A1A1A]">Riviera Espadrille</p>
-                <p className="text-sm font-medium text-[#C2A1A8]">$210</p>
-              </div>
-            </div>
-          </div>
-        </section>
+        {/* Dynamic Subtle Floral Accents Info Strip */}
+        <div className="w-full flex justify-between items-center text-[10px] uppercase tracking-[0.3em] text-black/60 font-medium py-4">
+          <span>❀ Camellia Atelier Cultivation</span>
+          <span className="hidden sm:inline">●</span>
+          <span>Peony & Rose Formations ❀</span>
+        </div>
 
       </main>
     </div>
