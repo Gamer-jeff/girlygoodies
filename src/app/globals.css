@@ -1,18 +1,50 @@
 @import "tailwindcss";
 
 @theme {
-  /* Define the custom animation classes for your TSX file */
   --animate-brand-entry: welcomeEntryBrand 1.2s ease-out forwards;
   --animate-paragraph-entry: welcomeEntryParagraph 1s ease-out 0.4s forwards;
+  
+  /* Luxury Item Entry Animations */
+  --animate-drift-left-1: driftLeft1 2s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  --animate-drift-left-2: driftLeft2 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+  --animate-drift-right-1: driftRight1 2.1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+  --animate-drift-right-2: driftRight2 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+  --animate-fall-top-1: fallTop1 2.3s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  --animate-fall-top-2: fallTop2 2.5s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
 
-  /* Define the mathematical keyframes for the movements */
   @keyframes welcomeEntryBrand {
-    0% { opacity: 0; transform: scale(0.9); }
+    0% { opacity: 0; transform: scale(0.95); }
     100% { opacity: 1; transform: scale(1); }
   }
   @keyframes welcomeEntryParagraph {
     0% { opacity: 0; transform: translateY(15px); }
     100% { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Fall and Slide Trajectories */
+  @keyframes driftLeft1 {
+    0% { opacity: 0; transform: translate(-150px, -40px) rotate(-25deg); }
+    100% { opacity: 0.85; transform: translate(0, 0) rotate(-10deg); }
+  }
+  @keyframes driftLeft2 {
+    0% { opacity: 0; transform: translate(-120px, 80px) rotate(15deg); }
+    100% { opacity: 0.85; transform: translate(0, 0) rotate(5deg); }
+  }
+  @keyframes driftRight1 {
+    0% { opacity: 0; transform: translate(150px, -60px) rotate(25deg); }
+    100% { opacity: 0.85; transform: translate(0, 0) rotate(12deg); }
+  }
+  @keyframes driftRight2 {
+    0% { opacity: 0; transform: translate(130px, 60px) rotate(-15deg); }
+    100% { opacity: 0.85; transform: translate(0, 0) rotate(-8deg); }
+  }
+  @keyframes fallTop1 {
+    0% { opacity: 0; transform: translateY(-150px) rotate(-12deg); }
+    100% { opacity: 0.9; transform: translateY(0) rotate(-2deg); }
+  }
+  @keyframes fallTop2 {
+    0% { opacity: 0; transform: translateY(-130px) rotate(18deg); }
+    100% { opacity: 0.9; transform: translateY(0) rotate(6deg); }
   }
 }
 
