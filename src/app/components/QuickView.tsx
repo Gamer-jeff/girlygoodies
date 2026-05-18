@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image"; // <-- Imported for permanent image optimization
 import { HandbagIcon, SandalIcon } from "./Hero";
 
 interface Product {
@@ -16,7 +17,7 @@ interface Product {
 interface QuickViewProps {
   product: Product | null;
   onClose: () => void;
-  onAddToCart: (product: Product) => void; // <-- Make sure this line uses the clean Product type
+  onAddToCart: (product: Product) => void;
 }
 
 export default function QuickView({
@@ -32,18 +33,34 @@ export default function QuickView({
       
       <div className="bg-white max-w-2xl w-full rounded-sm shadow-2xl overflow-hidden relative z-10 grid grid-cols-1 md:grid-cols-2 animate-[scaleIn_0.3s_cubic-bezier(0.16,1,0.3,1)]">
         
-          <div className="absolute inset-6 border border-black/5 rounded-xs" />
-          {product.category.includes("Handbags") ? (
-            <HandbagIcon className="w-32 h-32 text-black/20" />
-          ) : (
-            <SandalIcon className="w-28 h-28 text-black/20" />
-          )}
+        {/* Left Column: Product Image Display Layer */}
+        <div className="relative w-full h-64 md:h-full min-h-[350px] bg-neutral-50 flex items-center justify-center overflow-hidden">
+          <div className="absolute inset-6 border border-black/5 rounded-xs z-10 pointer-events-none" />
+          
+          <Image
+            src={product.image}
+            alt={product.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw" // <-- Permanent optimization added here
+            className="object-cover"
+            priority
+          />
+
+          {/* Elegant decorative backdrop icon */}
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-40 z-0">
+            {product.category.includes("Handbags") ? (
+              <HandbagIcon className="w-32 h-32 text-black/10" />
+            ) : (
+              <SandalIcon className="w-28 h-28 text-black/10" />
+            )}
+          </div>
         </div>
 
+        {/* Right Column: Details Panel */}
         <div className="p-8 flex flex-col justify-between text-left bg-white relative">
           <button 
             onClick={onClose}
-            className="absolute top-4 right-4 text-black/40 hover:text-black text-sm font-mono focus:outline-none cursor-pointer"
+            className="absolute top-4 right-4 text-black/40 hover:text-black text-sm font-mono focus:outline-none cursor-pointer z-20"
           >
             ✕
           </button>
@@ -55,7 +72,6 @@ export default function QuickView({
             <h3 className="text-xl font-serif tracking-wide text-black uppercase font-black leading-tight">
               {product.name}
             </h3>
-            {/* Displaying product.price directly handles the local currency formatting seamlessly */}
             <p className="text-base font-serif font-black text-black/90">
               {product.price}
             </p>
@@ -79,5 +95,6 @@ export default function QuickView({
         </div>
 
       </div>
+    </div>
   );
 }

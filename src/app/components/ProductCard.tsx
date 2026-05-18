@@ -31,7 +31,8 @@ export default function ProductCard({ product, onProductClick, onAddToCart }: Pr
           src={product.image}
           alt={product.name}
           fill
-          sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
+         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+         priority={product.id === 4 || product.id === 2 || product.id === 1}
           className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
         
