@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { HandbagIcon, SandalIcon } from "./Hero";
+import Image from "next/image";
 
 interface Product {
   id: number;
@@ -9,7 +9,7 @@ interface Product {
   category: string;
   price: string;
   numericPrice: number;
-  bgPattern: string;
+  image: string;
   description: string;
 }
 
@@ -64,13 +64,15 @@ export default function CartDrawer({
           {cart.length > 0 ? (
             cart.map((item) => (
               <div key={item.id} className="flex items-start pb-6 border-b border-black/5 last:border-0 last:pb-0">
-                {/* Miniature Image Visual Box */}
-                <div className={`w-20 aspect-[3/4] ${item.bgPattern} flex-shrink-0 border border-[#A37887]/10 flex items-center justify-center rounded-xs relative`}>
-                  {item.category.includes("Handbags") ? (
-                    <HandbagIcon className="w-8 h-8 text-black/30" />
-                  ) : (
-                    <SandalIcon className="w-8 h-8 text-black/30" />
-                  )}
+                
+                {/* Real Product Image Miniature Thumbnail Box */}
+                <div className="w-20 aspect-[3/4] flex-shrink-0 border border-black/5 flex items-center justify-center rounded-xs relative overflow-hidden bg-stone-100">
+                  <Image
+                    src={item.image}
+                    alt={item.name}
+                    fill
+                    className="object-cover"
+                  />
                 </div>
                 
                 {/* Item Details Layout */}
@@ -108,7 +110,6 @@ export default function CartDrawer({
             ))
           ) : (
             <div className="h-full flex flex-col items-center justify-center text-center py-20">
-              <HandbagIcon className="w-16 h-16 text-black/10 mb-4" />
               <p className="text-xs tracking-widest text-black/40 uppercase font-medium">Your shopping bag is completely empty.</p>
             </div>
           )}

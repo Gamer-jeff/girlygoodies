@@ -14,7 +14,7 @@ interface Product {
   category: string;
   price: string;
   numericPrice: number;
-  bgPattern: string;
+  image: string;
   description: string;
 }
 
@@ -25,39 +25,39 @@ interface CartItem extends Product {
 const PRODUCTS: Product[] = [
   {
     id: 1,
-    name: "The Classic Mauve Pochette",
+    name: "Classic Mauve Pochette",
     category: "Premium Handbags",
-    price: "GH₵ 18,500",
-    numericPrice: 18500,
-    bgPattern: "bg-gradient-to-br from-[#A37887]/30 to-[#A37887]/10",
-    description: "Sculpted from exquisite full-grain leather, featuring signature gold hardware, tailored interior slots, and an adjustable, elegant shoulder silhouette designed for seamless transitions."
+    price: "GH₵ 4,200",
+    numericPrice: 4200,
+    image: "/images/bag1.png", // Path to your file
+    description: "Sculpted from premium grain leather with micro-suede interior lining."
   },
   {
-    id: 2,
-    name: "Minimalist Sculptural Tote",
-    category: "Premium Handbags",
-    price: "GH₵ 26,900",
-    numericPrice: 26900,
-    bgPattern: "bg-gradient-to-br from-black/20 to-black/5",
-    description: "An architectural marvel offering generous proportions, structured geometric side panels, raw suede lining, and discreet embossed branding for the modern connoisseur."
+   id: 2,
+    name: "PRADA SANDAL",
+    category: "Fine Sandals",
+    price: "GH₵ 3,100",
+    numericPrice: 3100,
+    image: "/images/sand1.webp", // Path to your file
+    description: "An elegant, squared-toe profile wrapped in soft calfskin straps."
   },
   {
     id: 3,
-    name: "Satin Ribbon Strapped Sandal",
+    name: "GUCCI SANDAL",
     category: "Fine Sandals",
-    price: "GH₵ 11,200",
-    numericPrice: 11200,
-    bgPattern: "bg-gradient-to-br from-[#A37887]/20 to-black/10",
-    description: "Delicately constructed with premium silk-satin wraps, memory-foam cushioned insoles, and a hand-carved block heel designed to deliver effortless, sophisticated height."
+    price: "GH₵ 2,100",
+    numericPrice: 2100,
+    image: "/images/sand2.webp", // Path to your file
+    description: "An elegant, squared-toe profile wrapped in soft calfskin straps."
   },
   {
     id: 4,
-    name: "Square-Toe Leather Mule",
+    name: "LV RETRO SANDAL",
     category: "Fine Sandals",
-    price: "GH₵ 13,400",
-    numericPrice: 13400,
-    bgPattern: "bg-gradient-to-br from-black/10 to-[#A37887]/10",
-    description: "A confident statement piece boasting a modern razor-sharp square silhouette, ultra-supple Italian calfskin composition, and an ergonomic stack finish."
+    price: "GH₵ 4,100",
+    numericPrice: 4100,
+    image: "/images/sand8.webp", // Path to your file
+    description: "An elegant, rounded-toe profile wrapped in soft calfskin straps."
   },
 ];
 
@@ -148,7 +148,7 @@ export default function HomePage() {
         </p>
       </div>
 
-      <Hero setActiveFilter={setActiveFilter} />
+      <Hero />
 
       <main id="collection-grid" className="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-12 max-w-xl mx-auto">

@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { HandbagIcon, SandalIcon } from "./Hero";
+import Image from "next/image";
 
 interface Product {
   id: number;
@@ -9,58 +9,52 @@ interface Product {
   category: string;
   price: string;
   numericPrice: number;
-  bgPattern: string;
+  image: string;       // Clean and matched with the page.tsx layout!
   description: string;
 }
 
 interface ProductCardProps {
   product: Product;
   onProductClick: (product: Product) => void;
-  onAddToCart: (product: Product, openDrawer: boolean) => void;
+  onAddToCart: (product: Product) => void;
 }
 
-export default function ProductCard({
-  product,
-  onProductClick,
-  onAddToCart,
-}: ProductCardProps) {
+export default function ProductCard({ product, onProductClick, onAddToCart }: ProductCardProps) {
   return (
     <div 
       onClick={() => onProductClick(product)}
-      className="group flex flex-col h-full animate-[fadeIn_0.5s_ease-out] cursor-pointer"
+      className="group cursor-pointer flex flex-col text-left"
     >
-      {/* Product Image Box Container */}
-      <div className="relative aspect-[3/4] w-full overflow-hidden bg-white rounded-sm border border-[#A37887]/10 flex items-center justify-center transition-all duration-500">
-        <div className={`absolute inset-0 ${product.bgPattern} transition-transform duration-700 ease-out group-hover:scale-105`} />
+      {/* Product Image Wrapper Canvas */}
+      <div className="w-full aspect-[3/4] bg-stone-100 overflow-hidden relative rounded-xs border border-black/5 shadow-xs">
+        <Image
+          src={product.image}
+          alt={product.name}
+          fill
+          sizes="(max-w-768px) 100vw, (max-w-1200px) 50vw, 33vw"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+        />
         
-        {/* Subtle Luxury Silhouette Grid Box Asset */}
-        <div className="w-24 h-24 border border-black/10 rounded-full group-hover:border-[#A37887]/30 transition-colors duration-500 flex items-center justify-center relative z-10">
-          <div className="w-12 h-12 bg-white/40 backdrop-blur-sm rotate-45 transform group-hover:rotate-90 transition-transform duration-700" />
-        </div>
-
-        {/* Action Tray Slide-Up Overlay */}
-        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out z-20 bg-gradient-to-t from-black/40 via-black/20 to-transparent">
+        {/* Quick Add To Bag Action Hover Trigger */}
+        <div className="absolute inset-x-0 bottom-0 p-4 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-300 z-10">
           <button
-            onClick={(e) => {
-              e.stopPropagation(); // Prevents opening the Quick View modal when clicking Add to Bag
-              onAddToCart(product, true);
-            }}
-            className="w-full bg-black text-white hover:bg-[#A37887] py-3 text-xs tracking-widest font-medium uppercase transition-colors duration-300 shadow-md focus:outline-none cursor-pointer"
+            onClick={(e) => { e.stopPropagation(); onAddToCart(product); }}
+            className="w-full bg-black text-white text-[10px] tracking-widest font-medium uppercase py-3 hover:bg-[#A37887] transition-colors duration-300 shadow-md cursor-pointer focus:outline-none"
           >
             Add to Bag
           </button>
         </div>
       </div>
 
-      {/* Product Information Metadata */}
-      <div className="mt-4 flex flex-col flex-grow text-center sm:text-left">
-        <span className="text-[10px] tracking-widest text-[#A37887] uppercase font-bold mb-1">
+      {/* Product Metadata Detail Segment */}
+      <div className="mt-4 space-y-1">
+        <span className="text-[9px] tracking-widest text-[#A37887] uppercase font-bold">
           {product.category}
         </span>
-        <h3 className="text-sm font-medium tracking-tight text-black group-hover:text-[#A37887] transition-colors duration-300 line-clamp-1">
+        <h3 className="text-sm font-medium tracking-tight text-black group-hover:text-[#A37887] transition-colors line-clamp-1">
           {product.name}
         </h3>
-        <p className="mt-1 text-sm font-serif tracking-wide text-black/80 font-semibold">
+        <p className="text-xs font-serif font-semibold text-black/80">
           {product.price}
         </p>
       </div>

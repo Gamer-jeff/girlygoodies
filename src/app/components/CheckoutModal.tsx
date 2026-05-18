@@ -8,7 +8,6 @@ interface Product {
   category: string;
   price: string;
   numericPrice: number;
-  bgPattern: string;
   description: string;
 }
 

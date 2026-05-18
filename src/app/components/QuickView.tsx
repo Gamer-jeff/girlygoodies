@@ -9,14 +9,14 @@ interface Product {
   category: string;
   price: string;
   numericPrice: number;
-  bgPattern: string;
+  image: string;
   description: string;
 }
 
 interface QuickViewProps {
   product: Product | null;
   onClose: () => void;
-  onAddToCart: (product: Product, openDrawer: boolean) => void;
+  onAddToCart: (product: Product) => void; // <-- Make sure this line uses the clean Product type
 }
 
 export default function QuickView({
@@ -32,7 +32,6 @@ export default function QuickView({
       
       <div className="bg-white max-w-2xl w-full rounded-sm shadow-2xl overflow-hidden relative z-10 grid grid-cols-1 md:grid-cols-2 animate-[scaleIn_0.3s_cubic-bezier(0.16,1,0.3,1)]">
         
-        <div className={`relative min-h-[250px] md:min-h-full ${product.bgPattern} flex items-center justify-center p-8`}>
           <div className="absolute inset-6 border border-black/5 rounded-xs" />
           {product.category.includes("Handbags") ? (
             <HandbagIcon className="w-32 h-32 text-black/20" />
@@ -69,7 +68,7 @@ export default function QuickView({
           <div className="mt-8 pt-4 border-t border-black/5">
             <button
               onClick={() => {
-                onAddToCart(product, true);
+                onAddToCart(product);
                 onClose();
               }}
               className="w-full bg-black text-white hover:bg-[#A37887] py-3.5 text-xs tracking-widest font-medium uppercase transition-colors duration-300 rounded-sm focus:outline-none cursor-pointer"
@@ -80,6 +79,5 @@ export default function QuickView({
         </div>
 
       </div>
-    </div>
   );
 }
